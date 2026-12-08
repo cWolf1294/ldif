@@ -43,3 +43,10 @@ The package exports four names:
 ## The awkward edge
 
 A colon inside an attribute value is common (for example in a DN). The parser treats the first colon as the separator only when it is followed by a space, another colon, or a less-than sign. This means `cn: Alice: Smith` parses as attribute `cn` with value `Alice: Smith`, which is what you want, but it also means a malformed line like `cn:Alice` (no space) is rejected rather than guessed at.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
